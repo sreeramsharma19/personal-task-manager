@@ -1,0 +1,282 @@
+/* General Body Styles */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f7f6;
+  color: #333;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Align to the top of the viewport */
+  min-height: 100vh;
+  padding-top: 30px; /* Add some padding to the top */
+}
+
+/* App Container */
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.app-container {
+  max-width: 600px;
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 30px;
+  font-size: 2.2em;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* Task Form */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 25px;
+}
+
+form input[type="text"],
+form input[type="date"] {
+  padding: 12px 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1em;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="date"]:focus {
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+  outline: none;
+}
+
+form button {
+  background-color: #4CAF50;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.1em;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+form button:hover {
+  background-color: #45a049;
+  transform: translateY(-2px);
+}
+
+form button:active {
+  transform: translateY(0);
+}
+
+/* Task List */
+.task-list-container {
+  margin-top: 20px;
+}
+
+.no-tasks-message {
+  text-align: center;
+  color: #777;
+  font-size: 1.1em;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  border: 1px dashed #e0e0e0;
+}
+
+/* Task Item */
+.task-item {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.task-item h3 {
+  margin: 0;
+  font-size: 1.4em;
+  color: #34495e;
+  word-wrap: break-word; /* Allow long words to break */
+}
+
+.task-item p {
+  margin: 0;
+  color: #555;
+  font-size: 0.95em;
+  line-height: 1.5;
+  word-wrap: break-word; /* Allow long words to break */
+}
+
+.task-item .deadline {
+  font-size: 0.9em;
+  color: #7f8c8d;
+  margin-top: -5px; /* Adjust spacing */
+}
+
+.task-item-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap; /* Allow buttons to wrap on smaller screens */
+}
+
+.task-item button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.task-item button:hover {
+  transform: translateY(-1px);
+}
+
+.task-item button:active {
+  transform: translateY(0);
+}
+
+.button-complete {
+  background-color: #28a745; /* Green */
+  color: white;
+}
+
+.button-complete:hover {
+  background-color: #218838;
+}
+
+.button-undo {
+  background-color: #ffc107; /* Yellow/Orange */
+  color: #333;
+}
+
+.button-undo:hover {
+  background-color: #e0a800;
+}
+
+
+.button-delete {
+  background-color: #dc3545; /* Red */
+  color: white;
+}
+
+.button-delete:hover {
+  background-color: #c82333;
+}
+
+.button-edit {
+  background-color: #007bff; /* Blue */
+  color: white;
+}
+
+.button-edit:hover {
+  background-color: #0069d9;
+}
+
+/* Editing State for Task Item */
+.task-item-editing input {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1em;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 8px; /* Space between inputs */
+}
+
+.task-item-editing input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+  outline: none;
+}
+
+.task-item-editing .button-save {
+  background-color: #6c757d; /* Grey */
+  color: white;
+}
+
+.task-item-editing .button-save:hover {
+  background-color: #5a6268;
+}
+
+.task-item-editing .button-cancel {
+  background-color: #6c757d; /* Grey */
+  color: white;
+}
+
+.task-item-editing .button-cancel:hover {
+  background-color: #5a6268;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+  .app-container {
+    padding: 20px;
+    margin: 0 15px;
+  }
+
+  h1 {
+    font-size: 1.8em;
+  }
+
+  form {
+    gap: 10px;
+  }
+
+  form button {
+    font-size: 1em;
+    padding: 10px 15px;
+  }
+
+  .task-item {
+    padding: 12px 15px;
+  }
+
+  .task-item h3 {
+    font-size: 1.2em;
+  }
+
+  .task-item p {
+    font-size: 0.9em;
+  }
+
+  .task-item-actions {
+    flex-direction: column; /* Stack buttons vertically on small screens */
+    gap: 8px;
+  }
+
+  .task-item button {
+    width: 100%;
+  }
+}
